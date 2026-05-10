@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0B1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Code Moto">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Code Moto ETM — Permis A2</title>
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkNvZGUgTW90byBFVE0iLAogICJzaG9ydF9uYW1lIjogIkNvZGUgTW90byIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMEIxMjIwIiwKICAidGhlbWVfY29sb3IiOiAiIzBCMTIyMCIsCiAgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLGNoYXJzZXQ9dXRmLTglM0Mlc3ZnJTIweG1sbnMlM0QlMjJodHRwJTNBJTJGJTJGd3d3LnczLm9yZyUyRjIwMDAlMkZzdmclMjIlMjB2aWV3Qm94JTNEJTIyMCUyMDAlMjAxOTIlMjAxOTIlMjIlM0UlM0NyZWN0JTIwd2lkdGglM0QlMjIxOTIlMjIlMjBoZWlnaHQlM0QlMjIxOTIlMjIlMjBmaWxsJTNEJTIyJTIzMUQ5RTc1JTIyJTIwcngrJTNEJTIyMzQlMjIlMkYlM0UlM0MlMkZzdmclM0UiLAogICAgICAic2l6ZXMiOiAiMTkyeDE5MiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9">
+<style>
+  :root {
+    --bg: #0B1220;
+    --bg-elev: #111A2E;
+    --bg-card: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.16);
+    --text: #E6EDF7;
+    --text-muted: #8B97AD;
+    --text-dim: #6B7790;
+    --accent: #1D9E75;
+    --accent-light: #5DCAA5;
+    --accent-bg: #0F2A22;
+    --warn: #EF9F27;
+    --warn-bg: #2A1F0A;
+    --error: #E24B4A;
+    --error-bg: #2A1313;
+    --info: #85B7EB;
+    --info-bg: #0F1F2E;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 15px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  #app {
+    max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    position: relative;
+  }
+  .screen { padding: 16px 18px; animation: fadeIn 0.25s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+  h3 { font-size: 15px; font-weight: 600; margin: 0; }
+  p { margin: 0; }
+  .muted { color: var(--text-muted); font-size: 13px; }
+  .dim { color: var(--text-dim); font-size: 12px; }
+
+  .card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .card-accent {
+    background: var(--accent-bg);
+    border: 0.5px solid var(--accent);
+    border-radius: 14px; padding: 14px;
+  }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .between { display: flex; justify-content: space-between; align-items: center; }
+  .stack { display: flex; flex-direction: column; gap: 10px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .btn {
+    width: 100%; padding: 14px; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    font-family: inherit; transition: transform 0.1s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--accent); color: #04261D; }
+  .btn-primary:hover { background: var(--accent-light); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-ghost {
+    background: var(--bg-card); color: var(--text);
+    border: 0.5px solid var(--border-strong);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+  .btn-icon {
+    width: 38px; height: 38px; padding: 0;
+    background: var(--bg-card); border: 0.5px solid var(--border);
+    border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+    color: var(--text); cursor: pointer; font-size: 18px;
+    font-family: inherit;
+  }
+
+  .pill {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 500;
+  }
+  .pill-teal { background: var(--accent-bg); color: var(--accent-light); }
+  .pill-amber { background: var(--warn-bg); color: var(--warn); }
+  .pill-red { background: var(--error-bg); color: #F09595; }
+  .pill-info { background: var(--info-bg); color: var(--info); }
+
+  .progress {
+    height: 6px; background: rgba(255,255,255,0.08);
+    border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent); border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  .nav-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(11,18,32,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 0.5px solid var(--border);
+    display: flex; justify-content: space-around;
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+    max-width: 480px; margin: 0 auto;
+    z-index: 100;
+  }
+  .nav-btn {
+    background: transparent; border: none; color: var(--text-dim);
+    display: flex; flex-direction: column; align-items: center;
+    font-size: 10px; gap: 3px; cursor: pointer; padding: 6px 12px;
+    font-family: inherit; flex: 1;
+    transition: color 0.15s;
+  }
+  .nav-btn.active { color: var(--accent-light); }
+  .nav-btn svg { width: 22px; height: 22px; }
+
+  .qcm {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px; border-radius: 12px;
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    cursor: pointer; transition: all 0.15s;
+    font-size: 14px;
+  }
+  .qcm:active { transform: scale(0.98); }
+  .qcm.selected { border-color: var(--accent); background: rgba(29,158,117,0.12); }
+  .qcm.correct { border-color: var(--accent-light); background: rgba(29,158,117,0.18); }
+  .qcm.wrong { border-color: var(--error); background: rgba(226,75,74,0.15); }
+  .qcm-letter {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; flex-shrink: 0;
+  }
+  .qcm.correct .qcm-letter { background: var(--accent); color: #04261D; }
+  .qcm.wrong .qcm-letter { background: var(--error); color: white; }
+
+  .ring-svg { transform: rotate(-90deg); }
+  .ring-track { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 8; }
+  .ring-fill { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.6s; }
+
+  .stat-num { font-size: 22px; font-weight: 600; }
+  .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  .scrollx {
+    display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -18px; padding-left: 18px; padding-right: 18px;
+  }
+  .scrollx::-webkit-scrollbar { display: none; }
+
+  .badge-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .badge-item {
+    background: var(--bg-card); border: 0.5px solid var(--border);
+    border-radius: 14px; padding: 10px; text-align: center;
+    aspect-ratio: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .badge-icon { font-size: 24px; margin-bottom: 4px; }
+  .badge-name { font-size: 10px; color: var(--text-muted); }
+  .badge-locked { opacity: 0.4; }
+
+  .icon-svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .sign { width: 56px; height: 56px; flex-shrink: 0; }
+
+  .timer-pill {
+    background: var(--error-bg); border: 0.5px solid var(--error);
+    border-radius: 12px; padding: 8px 14px;
+    font-variant-numeric: tabular-nums; font-weight: 600;
+    color: #F09595;
+  }
+  .timer-pill.warning { background: rgba(226,75,74,0.3); }
+
+  .toast {
+    position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+    background: var(--bg-elev); border: 0.5px solid var(--border-strong);
+    padding: 10px 16px; border-radius: 12px; font-size: 13px;
+    z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .toast.show { opacity: 1; }
+
+  .splash {
+    position: fixed; inset: 0; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 1000;
+    transition: opacity 0.4s;
+  }
+  .splash.hide { opacity: 0; pointer-events: none; }
+  .splash-logo {
+    width: 84px; height: 84px; border-radius: 22px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .install-hint {
+    background: var(--info-bg); border: 0.5px solid var(--info);
+    padding: 12px; border-radius: 12px; font-size: 12px;
+    margin-bottom: 14px; line-height: 1.6;
+  }
+  .install-hint b { color: var(--info); }
+
+  details > summary { cursor: pointer; list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+</style>
+</head>
+<body>
+
+<div class="splash" id="splash">
+  <div class="splash-logo">
+    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#04261D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M8 17h6l3-7h-2"/><path d="M14 6h-3"/>
+    </svg>
+  </div>
+  <p style="font-weight:600; font-size:18px;">Code Moto ETM</p>
+  <p class="muted">Permis A2</p>
+</div>
+
+<div id="app"></div>
+
+<script>
+// Base de questions Code Moto ETM - Permis A2
+// 80 questions couvrant les 12 thèmes officiels
+// Format: { id, theme, type, question, options, correct, explanation, difficulty }
+
+window.QUESTIONS_DB = [
+  // ===== PANNEAUX (10 questions) =====
+  {
+    id: 1, theme: "Panneaux", difficulty: "facile",
+    question: "À l'approche d'un panneau STOP, je dois :",
+    options: ["Ralentir et céder le passage", "Marquer un arrêt complet obligatoire", "Klaxonner pour signaler ma présence", "Accélérer pour passer rapidement"],
+    correct: 1,
+    explanation: "Le panneau STOP impose un arrêt complet du véhicule, roues à l'arrêt, même si la voie est libre. Le non-respect entraîne une amende de 135€ et un retrait de 4 points."
+  },
+  {
+    id: 2, theme: "Panneaux", difficulty: "facile",
+    question: "Un panneau triangulaire à fond blanc bordé de rouge indique :",
+    options: ["Une obligation", "Une interdiction", "un danger", "Une indication"],
+    correct: 2,
+    explanation: "Les panneaux triangulaires à bordure rouge signalent un danger. Ils sont placés à environ 150 m du danger en agglomération et 50 m hors agglomération."
+  },
+  {
+    id: 3, theme: "Panneaux", difficulty: "moyen",
+    question: "Un panneau rond à fond bleu impose :",
+    options: ["Une interdiction", "Un danger", "Une obligation ou une indication directionnelle", "Une fin d'interdiction"],
+    correct: 2,
+    explanation: "Les panneaux ronds bleus indiquent une obligation (sens obligatoire, voie réservée) ou une indication. Les ronds rouges indiquent une interdiction."
+  },
+  {
+    id: 4, theme: "Panneaux", difficulty: "moyen",
+    question: "Le panneau \"Cédez le passage\" m'oblige à :",
+    options: ["M'arrêter complètement systématiquement", "Ralentir et céder le passage si nécessaire", "Continuer à vitesse normale", "Klaxonner avant de passer"],
+    correct: 1,
+    explanation: "Le panneau Cédez le passage (triangle pointe en bas) impose de céder la priorité aux véhicules venant des autres directions, mais l'arrêt n'est obligatoire que si un véhicule arrive."
+  },
+  {
+    id: 5, theme: "Panneaux", difficulty: "moyen",
+    question: "Un panneau circulaire à fond blanc bordé de rouge avec une moto barrée signifie :",
+    options: ["Stationnement interdit aux motos", "Circulation interdite aux motos", "Voie réservée aux motos", "Fin de zone moto"],
+    correct: 1,
+    explanation: "Ce panneau interdit la circulation aux motocyclettes. Le non-respect est sanctionné par une amende de 135€ et un retrait de 4 points."
+  },
+  {
+    id: 6, theme: "Panneaux", difficulty: "difficile",
+    question: "Un panneau B14 (limitation de vitesse) à 50 km/h sur une route :",
+    options: ["S'applique uniquement aux voitures", "S'applique à tous les véhicules y compris motos", "Ne concerne pas les motos de moins de 125cc", "Est facultatif pour les permis A2"],
+    correct: 1,
+    explanation: "Les limitations de vitesse s'appliquent à tous les véhicules motorisés, y compris les motos de toutes cylindrées. Le permis ne change rien aux limitations."
+  },
+  {
+    id: 7, theme: "Panneaux", difficulty: "facile",
+    question: "Un marquage au sol \"STOP\" peint sur la chaussée :",
+    options: ["A la même valeur qu'un panneau STOP", "Est purement informatif", "Annonce un panneau STOP plus loin", "Concerne uniquement les poids lourds"],
+    correct: 0,
+    explanation: "Le marquage \"STOP\" au sol a la même valeur juridique qu'un panneau et impose un arrêt complet, même en l'absence de panneau."
+  },
+  {
+    id: 8, theme: "Panneaux", difficulty: "moyen",
+    question: "Les panneaux d'indication ont une forme :",
+    options: ["Triangulaire", "Circulaire", "Carrée ou rectangulaire", "Octogonale"],
+    correct: 2,
+    explanation: "Les panneaux d'indication sont carrés ou rectangulaires, à fond bleu ou blanc. Ils donnent des informations utiles sans imposer d'obligation."
+  },
+  {
+    id: 9, theme: "Panneaux", difficulty: "difficile",
+    question: "Un panneau \"Route à chaussées séparées\" indique :",
+    options: ["Une autoroute obligatoirement", "Une voie où la vitesse maximale est de 110 km/h sauf signalisation contraire", "Une voie réservée aux véhicules lents", "Une fin d'autoroute"],
+    correct: 1,
+    explanation: "Sur une route à chaussées séparées, la vitesse est limitée à 110 km/h par défaut (90 km/h pour les jeunes conducteurs en permis probatoire), à ne pas confondre avec l'autoroute (130 km/h)."
+  },
+  {
+    id: 10, theme: "Panneaux", difficulty: "moyen",
+    question: "Un panneau \"Fin d'interdiction\" est de forme :",
+    options: ["Triangulaire", "Circulaire avec barres obliques", "Rectangulaire bleue", "Carrée jaune"],
+    correct: 1,
+    explanation: "Les panneaux de fin d'interdiction sont circulaires, à fond blanc avec des barres obliques noires. Ils mettent fin à une interdiction précédente (vitesse, dépassement…)."
+  },
+
+  // ===== CIRCULATION (8 questions) =====
+  {
+    id: 11, theme: "Circulation", difficulty: "moyen",
+    question: "La circulation inter-files est autorisée :",
+    options: ["Partout en France", "Sur autoroute uniquement", "Dans certains départements à titre expérimental", "Jamais en France"],
+    correct: 2,
+    explanation: "Depuis janvier 2025, la circulation inter-files est autorisée à titre expérimental dans 21 départements, uniquement sur autoroutes et routes à 2x2 voies avec terre-plein central, à une vitesse maximale de 50 km/h."
+  },
+  {
+    id: 12, theme: "Circulation", difficulty: "facile",
+    question: "Hors agglomération sur route bidirectionnelle, la vitesse maximale autorisée pour une moto est :",
+    options: ["70 km/h", "80 km/h", "90 km/h", "110 km/h"],
+    correct: 1,
+    explanation: "Depuis 2018, la vitesse maximale sur route bidirectionnelle sans séparateur central est de 80 km/h, sauf signalisation contraire (90 km/h sur certaines portions)."
+  },
+  {
+    id: 13, theme: "Circulation", difficulty: "facile",
+    question: "En agglomération, la vitesse maximale par défaut est :",
+    options: ["30 km/h", "50 km/h", "70 km/h", "90 km/h"],
+    correct: 1,
+    explanation: "La vitesse maximale en agglomération est de 50 km/h. Certaines zones peuvent être limitées à 30 km/h (zones de rencontre, abords d'écoles)."
+  },
+  {
+    id: 14, theme: "Circulation", difficulty: "moyen",
+    question: "Lors d'un dépassement à moto, je dois :",
+    options: ["Coller le véhicule pour gagner du temps", "Garder une distance latérale d'au moins 1 mètre en agglomération et 1,5 mètre hors agglomération", "Klaxonner systématiquement", "Doubler par la droite si plus rapide"],
+    correct: 1,
+    explanation: "Le dépassement impose une distance latérale minimale de 1 m en agglomération et 1,5 m hors agglomération. À moto, cette distance est cruciale en raison de la moindre stabilité."
+  },
+  {
+    id: 15, theme: "Circulation", difficulty: "moyen",
+    question: "Sur une voie à sens unique, je peux dépasser :",
+    options: ["Uniquement par la gauche", "Par la gauche ou la droite selon la situation", "Toujours par la droite", "Jamais"],
+    correct: 1,
+    explanation: "Sur une voie à sens unique avec plusieurs files, le dépassement est autorisé par la gauche ou la droite. Sur les autres voies, seul le dépassement par la gauche est autorisé."
+  },
+  {
+    id: 16, theme: "Circulation", difficulty: "difficile",
+    question: "Dans un carrefour à sens giratoire, je dois :",
+    options: ["Céder le passage à ceux qui entrent", "Avoir la priorité absolue", "Céder le passage aux véhicules déjà engagés dans l'anneau", "Klaxonner avant d'entrer"],
+    correct: 2,
+    explanation: "Dans un rond-point (sens giratoire), les véhicules entrants cèdent le passage à ceux déjà engagés dans l'anneau. Un panneau \"Cédez le passage\" est généralement présent à l'entrée."
+  },
+  {
+    id: 17, theme: "Circulation", difficulty: "facile",
+    question: "Le clignotant est obligatoire :",
+    options: ["Uniquement en agglomération", "Avant chaque changement de direction ou de file", "Seulement sur autoroute", "Quand il y a d'autres véhicules"],
+    correct: 1,
+    explanation: "Le clignotant doit être enclenché avant tout changement de direction, de file, dépassement ou démarrage. Son absence est sanctionnée par 35€ d'amende et un retrait de 3 points."
+  },
+  {
+    id: 18, theme: "Circulation", difficulty: "moyen",
+    question: "À une intersection sans signalisation, la priorité est :",
+    options: ["À gauche", "À droite", "Au plus rapide", "Au plus gros véhicule"],
+    correct: 1,
+    explanation: "En l'absence de signalisation, la priorité est à droite. C'est une règle fondamentale du code de la route française. À moto, l'anticipation est cruciale car d'autres conducteurs peuvent l'oublier."
+  },
+
+  // ===== ÉQUIPEMENTS MOTO (8 questions) =====
+  {
+    id: 19, theme: "Équipements", difficulty: "facile",
+    question: "Le port des gants homologués CE à moto est :",
+    options: ["Conseillé", "Obligatoire pour le conducteur uniquement", "Obligatoire pour le conducteur et le passager", "Réservé à l'hiver"],
+    correct: 2,
+    explanation: "Depuis novembre 2016, les gants certifiés CE sont obligatoires pour le conducteur et le passager. Sanction : 68€ et retrait de 1 point."
+  },
+  {
+    id: 20, theme: "Équipements", difficulty: "facile",
+    question: "Le casque homologué est :",
+    options: ["Obligatoire", "Conseillé", "Obligatoire uniquement sur autoroute", "Obligatoire selon la cylindrée"],
+    correct: 0,
+    explanation: "Le casque homologué (norme ECE 22-05 ou 22-06) est obligatoire pour tous les utilisateurs de deux-roues motorisés. Sanction : 750€ d'amende et 3 points."
+  },
+  {
+    id: 21, theme: "Équipements", difficulty: "moyen",
+    question: "L'attache du casque doit être :",
+    options: ["Lâche pour le confort", "Correctement fermée et ajustée", "Optionnelle si trajet court", "Fermée seulement en ville"],
+    correct: 1,
+    explanation: "Un casque non attaché ou mal attaché équivaut à pas de casque légalement. La jugulaire doit être bien serrée sous le menton, suffisamment pour ne pas laisser passer plus de deux doigts."
+  },
+  {
+    id: 22, theme: "Équipements", difficulty: "moyen",
+    question: "Le gilet de haute visibilité à moto doit :",
+    options: ["Être porté en permanence", "Être présent dans le coffre et porté en cas d'arrêt d'urgence", "Être réservé à la nuit", "Être facultatif"],
+    correct: 1,
+    explanation: "Le gilet de haute visibilité (norme EN 471) doit être à bord et porté lors de tout arrêt d'urgence sur la chaussée ou ses abords. Son absence est sanctionnée d'une amende de 11€, et son non-port en cas d'arrêt d'urgence par 135€."
+  },
+  {
+    id: 23, theme: "Équipements", difficulty: "difficile",
+    question: "Un blouson moto certifié CE protège efficacement contre :",
+    options: ["L'abrasion uniquement", "Les chocs uniquement", "L'abrasion et les chocs (coques aux coudes, épaules, dos)", "Le froid uniquement"],
+    correct: 2,
+    explanation: "Un équipement CE niveau 1 ou 2 combine résistance à l'abrasion (cuir ou textile renforcé) et protections rigides (coques) aux zones d'impact (épaules, coudes, dos). Le blouson n'est pas obligatoire mais fortement recommandé."
+  },
+  {
+    id: 24, theme: "Équipements", difficulty: "facile",
+    question: "Les bottes ou chaussures montantes à moto sont :",
+    options: ["Obligatoires par la loi", "Fortement recommandées", "Inutiles", "Réservées aux pilotes professionnels"],
+    correct: 1,
+    explanation: "Aucune loi n'impose les bottes en France, mais elles sont fortement recommandées pour protéger chevilles et tibias. Les chaussures basses, sandales et tongs sont à proscrire absolument."
+  },
+  {
+    id: 25, theme: "Équipements", difficulty: "moyen",
+    question: "Un casque homologué doit comporter :",
+    options: ["Un autocollant rond avec un E suivi d'un numéro", "Un sticker du fabricant", "Une étiquette de prix", "Une norme ISO 9001"],
+    correct: 0,
+    explanation: "Un casque homologué porte une étiquette ECE 22-05 ou 22-06, avec un \"E\" entouré et le numéro du pays homologateur. Cette étiquette est cousue sur la jugulaire et doit rester visible."
+  },
+  {
+    id: 26, theme: "Équipements", difficulty: "difficile",
+    question: "La durée de vie recommandée d'un casque moto est d'environ :",
+    options: ["1 à 2 ans", "5 ans à partir de la date de fabrication", "10 ans sans limite", "Illimitée s'il n'a pas chuté"],
+    correct: 1,
+    explanation: "Un casque doit être remplacé tous les 5 ans environ, ou immédiatement après un choc important même sans dégât visible. Les mousses et la coque se dégradent avec le temps et perdent leur capacité d'absorption."
+  },
+
+  // ===== FREINAGE (7 questions) =====
+  {
+    id: 27, theme: "Freinage", difficulty: "moyen",
+    question: "Sur chaussée mouillée, ma distance de freinage :",
+    options: ["Reste identique", "Diminue", "Double environ", "Triple systématiquement"],
+    correct: 2,
+    explanation: "Sur sol mouillé, la distance de freinage double environ. Sur verglas, elle peut être multipliée par 10. À moto, l'adhérence réduite impose d'anticiper davantage et d'augmenter les distances de sécurité."
+  },
+  {
+    id: 28, theme: "Freinage", difficulty: "moyen",
+    question: "À moto, le freinage le plus efficace utilise :",
+    options: ["Le frein avant uniquement", "Le frein arrière uniquement", "Les deux freins combinés, avec une dominante avant", "Le frein moteur uniquement"],
+    correct: 2,
+    explanation: "Le freinage optimal combine les deux freins, avec environ 70% sur l'avant et 30% sur l'arrière sur sol sec. Le frein avant est le plus efficace car le poids se reporte sur la roue avant."
+  },
+  {
+    id: 29, theme: "Freinage", difficulty: "difficile",
+    question: "À 90 km/h sur sol sec, la distance d'arrêt totale (réaction + freinage) est d'environ :",
+    options: ["40 mètres", "60 mètres", "80 mètres", "120 mètres"],
+    correct: 2,
+    explanation: "À 90 km/h, la distance d'arrêt est d'environ 80 m (25 m de réaction + 55 m de freinage). Calcul rapide : (vitesse en dizaines)² pour le freinage seul. À 130 km/h, on atteint 160 m."
+  },
+  {
+    id: 30, theme: "Freinage", difficulty: "moyen",
+    question: "L'ABS sur une moto :",
+    options: ["Réduit toujours la distance de freinage", "Empêche le blocage des roues lors d'un freinage d'urgence", "Permet de freiner en virage sans risque", "Remplace le frein arrière"],
+    correct: 1,
+    explanation: "L'ABS empêche le blocage des roues, conservant la trajectoire et évitant la chute. Il est obligatoire sur toutes les motos neuves de plus de 125 cm³ depuis 2017. Il ne raccourcit pas forcément la distance de freinage mais sécurise le freinage."
+  },
+  {
+    id: 31, theme: "Freinage", difficulty: "difficile",
+    question: "Pour freiner en virage à moto, je dois :",
+    options: ["Freiner fort avec l'avant", "Éviter de freiner brusquement et anticiper avant le virage", "Bloquer la roue arrière", "Accélérer pour stabiliser"],
+    correct: 1,
+    explanation: "En virage, la moto est inclinée et l'adhérence est réduite. Un freinage brusque, surtout à l'avant, peut faire chuter la moto. Il faut freiner avant le virage et accélérer progressivement à la sortie."
+  },
+  {
+    id: 32, theme: "Freinage", difficulty: "facile",
+    question: "La distance de sécurité minimale derrière un véhicule correspond à :",
+    options: ["1 seconde", "2 secondes", "3 secondes", "5 secondes"],
+    correct: 1,
+    explanation: "La règle des 2 secondes : la distance entre soi et le véhicule devant équivaut à 2 secondes de trajet. Sur sol mouillé, on double à 4 secondes. À moto, cette distance est essentielle pour anticiper."
+  },
+  {
+    id: 33, theme: "Freinage", difficulty: "moyen",
+    question: "Le frein moteur à moto :",
+    options: ["Est inefficace", "Aide à ralentir en rétrogradant les vitesses", "Use rapidement les freins", "Doit être évité"],
+    correct: 1,
+    explanation: "Le frein moteur (rétrogradage des vitesses) complète le freinage classique et préserve les plaquettes. À moto, il aide à stabiliser la moto et anticiper, surtout en descente."
+  },
+
+  // ===== VISIBILITÉ (6 questions) =====
+  {
+    id: 34, theme: "Visibilité", difficulty: "moyen",
+    question: "À moto, l'angle mort des poids lourds :",
+    options: ["N'existe pas", "Est limité à l'arrière", "Est important sur les côtés et l'avant", "Concerne uniquement les bus"],
+    correct: 2,
+    explanation: "Les poids lourds ont d'importants angles morts à droite, à l'avant et à l'arrière. Le motard ne doit jamais rester dans ces zones et doit signaler sa présence. Si tu ne vois pas le rétroviseur du camion, le chauffeur ne te voit pas."
+  },
+  {
+    id: 35, theme: "Visibilité", difficulty: "facile",
+    question: "Les feux de croisement à moto doivent être allumés :",
+    options: ["La nuit uniquement", "En cas de pluie", "En permanence, jour et nuit", "Sur autoroute seulement"],
+    correct: 2,
+    explanation: "Les motos doivent rouler avec les feux de croisement allumés en permanence, jour et nuit, depuis 1975. C'est un dispositif obligatoire qui s'enclenche automatiquement au démarrage sur les motos modernes."
+  },
+  {
+    id: 36, theme: "Visibilité", difficulty: "moyen",
+    question: "Pour être bien vu à moto, je porte :",
+    options: ["Des vêtements sombres", "Des couleurs vives ou éléments réfléchissants", "Un casque noir", "Peu importe la couleur"],
+    correct: 1,
+    explanation: "La visibilité est cruciale à moto. Casque clair, vêtements de couleurs vives, bandes réfléchissantes améliorent significativement la perception par les autres usagers, surtout par mauvais temps."
+  },
+  {
+    id: 37, theme: "Visibilité", difficulty: "difficile",
+    question: "Pour être visible aux intersections, je dois :",
+    options: ["Rouler le plus vite possible", "Adopter une trajectoire qui m'expose à la vue des autres", "Coller le bord droit de la route", "Klaxonner systématiquement"],
+    correct: 1,
+    explanation: "Aux intersections, la cause majeure d'accident est \"je ne l'ai pas vu\". Le motard doit se positionner de manière à être visible (pas dans l'angle mort), allumer les feux, et anticiper que les autres ne le voient pas."
+  },
+  {
+    id: 38, theme: "Visibilité", difficulty: "moyen",
+    question: "Une visière fumée est :",
+    options: ["Autorisée le jour, interdite la nuit", "Toujours autorisée", "Toujours interdite", "Autorisée selon le casque"],
+    correct: 0,
+    explanation: "Une visière teintée est autorisée de jour mais interdite la nuit (taux de transmission lumineuse insuffisant). Il faut donc avoir une visière claire ou photochromique pour rouler à toute heure."
+  },
+  {
+    id: 39, theme: "Visibilité", difficulty: "facile",
+    question: "Pour vérifier mes angles morts en moto, je dois :",
+    options: ["Regarder uniquement les rétroviseurs", "Tourner légèrement la tête (contrôle visuel direct)", "Faire confiance à mon instinct", "Klaxonner"],
+    correct: 1,
+    explanation: "Les rétroviseurs ne couvrent pas tous les angles. Un contrôle visuel direct par-dessus l'épaule (le \"contrôle moto\") avant tout changement de direction est obligatoire en formation et en pratique."
+  },
+
+  // ===== MÉTÉO (5 questions) =====
+  {
+    id: 40, theme: "Météo", difficulty: "moyen",
+    question: "Sur chaussée mouillée à moto, je dois :",
+    options: ["Rouler comme par temps sec", "Réduire ma vitesse de 20 km/h hors agglomération", "Réduire ma vitesse de 20 km/h hors agglo et augmenter les distances", "M'arrêter immédiatement"],
+    correct: 2,
+    explanation: "Sous la pluie, les vitesses sont réduites : 110 km/h sur autoroute (au lieu de 130), 100 km/h sur 2x2 voies, 80 km/h hors agglomération. À moto, l'adhérence est encore plus critique : ralentir et augmenter les distances de sécurité."
+  },
+  {
+    id: 41, theme: "Météo", difficulty: "difficile",
+    question: "Le risque d'aquaplaning à moto :",
+    options: ["N'existe pas", "Existe mais est moins critique qu'en voiture", "Est plus critique qu'en voiture en raison de la stabilité", "Existe uniquement sur autoroute"],
+    correct: 2,
+    explanation: "Sur deux roues, l'aquaplaning peut faire perdre instantanément l'adhérence et provoquer une chute. Il survient sur fortes flaques ou route inondée. Il faut éviter les flaques, ralentir et ne jamais freiner brusquement."
+  },
+  {
+    id: 42, theme: "Météo", difficulty: "moyen",
+    question: "Par vent latéral fort, je dois :",
+    options: ["Accélérer pour passer rapidement", "Maintenir une trajectoire ferme et anticiper les rafales", "M'arrêter sur la bande d'arrêt d'urgence", "Lâcher le guidon pour stabiliser"],
+    correct: 1,
+    explanation: "Les rafales (sortie de tunnel, ponts, dépassement de camions) peuvent déstabiliser la moto. Il faut maintenir une prise ferme du guidon, anticiper les zones exposées, et serrer les genoux contre le réservoir."
+  },
+  {
+    id: 43, theme: "Météo", difficulty: "facile",
+    question: "Par temps de brouillard, je dois utiliser :",
+    options: ["Les feux de route", "Les feux de croisement et antibrouillards si équipé", "Aucun feu pour ne pas éblouir", "Les warnings en permanence"],
+    correct: 1,
+    explanation: "Par brouillard, les feux de route sont déconseillés (réfléchissent et éblouissent). On utilise les feux de croisement et les antibrouillards si la moto en est équipée. Les warnings ne sont utilisés qu'en cas de danger immédiat."
+  },
+  {
+    id: 44, theme: "Météo", difficulty: "moyen",
+    question: "Sur une chaussée verglacée, ma distance de freinage à moto est :",
+    options: ["Identique à sec", "Doublée", "Triplée", "Multipliée par 10 environ"],
+    correct: 3,
+    explanation: "Sur verglas, l'adhérence est quasi-nulle. La distance de freinage peut être multipliée par 10 par rapport au sol sec. À moto, le verglas est extrêmement dangereux : il vaut mieux éviter de circuler ou rouler très lentement, sans à-coups."
+  },
+
+  // ===== ALCOOL ET STUPÉFIANTS (5 questions) =====
+  {
+    id: 45, theme: "Alcool", difficulty: "facile",
+    question: "Le taux d'alcoolémie maximal autorisé pour un permis A2 (probatoire) est :",
+    options: ["0,5 g/L", "0,2 g/L", "0,8 g/L", "0,0 g/L"],
+    correct: 1,
+    explanation: "Pendant la période probatoire (3 ans, ou 2 ans avec conduite accompagnée), le taux est de 0,2 g/L de sang, soit environ aucun verre. Au-delà : 6 points retirés et amende de 135€."
+  },
+  {
+    id: 46, theme: "Alcool", difficulty: "moyen",
+    question: "Un verre d'alcool standard fait monter l'alcoolémie d'environ :",
+    options: ["0,1 g/L", "0,2 à 0,3 g/L", "0,5 g/L", "1 g/L"],
+    correct: 1,
+    explanation: "Un verre standard (10 g d'alcool pur) fait monter l'alcoolémie de 0,2 à 0,3 g/L environ, selon le poids et le sexe. Pour un permis A2, un seul verre peut faire dépasser la limite de 0,2 g/L."
+  },
+  {
+    id: 47, theme: "Alcool", difficulty: "difficile",
+    question: "L'alcool a des effets particulièrement dangereux à moto car :",
+    options: ["Il diminue le réflexe et l'équilibre", "Il améliore la concentration", "Il n'a pas d'effet sur les motards expérimentés", "Il agit uniquement sur la vue"],
+    correct: 0,
+    explanation: "L'alcool altère équilibre, réflexes, jugement et perception (rétrécissement du champ visuel). À moto, l'équilibre est vital : l'alcool est un facteur majeur dans 30% des accidents mortels de motards."
+  },
+  {
+    id: 48, theme: "Alcool", difficulty: "moyen",
+    question: "La conduite sous stupéfiants est sanctionnée par :",
+    options: ["Une amende de 135€", "Jusqu'à 2 ans de prison et 4500€ d'amende", "Un simple avertissement", "Le retrait du véhicule uniquement"],
+    correct: 1,
+    explanation: "La conduite sous stupéfiants (cannabis, cocaïne, etc.) est un délit puni de 2 ans de prison et 4500€ d'amende, plus 6 points retirés et suspension du permis. Détectable plusieurs jours après consommation."
+  },
+  {
+    id: 49, theme: "Alcool", difficulty: "facile",
+    question: "Pour rentrer après une soirée alcoolisée, la meilleure solution est :",
+    options: ["Boire un café fort", "Attendre 1 heure", "Désigner un Sam, prendre un taxi ou dormir sur place", "Conduire lentement"],
+    correct: 2,
+    explanation: "Le café n'élimine pas l'alcool. Seul le temps fait baisser l'alcoolémie (environ 0,1 à 0,15 g/L par heure). À moto, mieux vaut le Sam (capitaine de soirée), un taxi/VTC, ou dormir sur place."
+  },
+
+  // ===== SÉCURITÉ (8 questions) =====
+  {
+    id: 50, theme: "Sécurité", difficulty: "moyen",
+    question: "En cas d'accident, ma première action est :",
+    options: ["Quitter les lieux", "Protéger, alerter, secourir (PAS)", "Klaxonner pour signaler", "Réparer ma moto"],
+    correct: 1,
+    explanation: "La règle PAS : Protéger (signaler le danger, allumer les warnings, gilet jaune), Alerter (112 ou 18), Secourir (sans aggraver, ne pas retirer le casque sauf nécessité absolue)."
+  },
+  {
+    id: 51, theme: "Sécurité", difficulty: "moyen",
+    question: "Sur un blessé motard, le casque doit être retiré :",
+    options: ["Immédiatement", "Uniquement par un secouriste formé ou si urgence vitale (asphyxie)", "Jamais", "Par le motard lui-même"],
+    correct: 1,
+    explanation: "Retirer le casque d'un motard blessé peut aggraver une lésion cervicale. On ne le retire qu'en cas d'arrêt respiratoire ou vomissement, idéalement par un secouriste. À deux personnes : maintenir la nuque, retirer doucement."
+  },
+  {
+    id: 52, theme: "Sécurité", difficulty: "facile",
+    question: "Le numéro d'urgence européen unique est :",
+    options: ["15", "17", "18", "112"],
+    correct: 3,
+    explanation: "Le 112 est le numéro d'urgence européen, accessible gratuitement même sans réseau de l'opérateur. En France : 15 (SAMU), 17 (Police), 18 (Pompiers). Le 112 redirige vers le service adapté."
+  },
+  {
+    id: 53, theme: "Sécurité", difficulty: "moyen",
+    question: "Lors d'un arrêt d'urgence sur autoroute, je dois :",
+    options: ["Rester sur ma moto", "Mettre mon gilet jaune et me placer derrière la glissière", "M'asseoir sur le côté de la chaussée", "Réparer immédiatement"],
+    correct: 1,
+    explanation: "En arrêt d'urgence : warnings, gilet jaune obligatoire, sortir par le côté opposé à la circulation, se mettre derrière la glissière de sécurité et appeler le 112 ou utiliser la borne d'appel."
+  },
+  {
+    id: 54, theme: "Sécurité", difficulty: "facile",
+    question: "Le constat amiable doit être :",
+    options: ["Rempli sur les lieux dans la mesure du possible", "Envoyé sous 30 jours", "Dématérialisé uniquement", "Rédigé par la police"],
+    correct: 0,
+    explanation: "Le constat amiable est rempli sur les lieux et signé par les deux parties. Il doit être envoyé à l'assureur sous 5 jours ouvrés. Une version e-constat existe via application mobile."
+  },
+  {
+    id: 55, theme: "Sécurité", difficulty: "difficile",
+    question: "La balise triangulaire de pré-signalisation à moto est :",
+    options: ["Obligatoire", "Recommandée si la place le permet", "Interdite", "Réservée aux poids lourds"],
+    correct: 1,
+    explanation: "Le triangle de présignalisation n'est pas obligatoire à moto en raison du manque de place, mais sa présence et son utilisation à 30 m du véhicule (en évitant de mettre sa vie en danger) sont fortement recommandées."
+  },
+  {
+    id: 56, theme: "Sécurité", difficulty: "moyen",
+    question: "À moto, en cas de chute, je dois éviter de :",
+    options: ["Me protéger la tête", "Me relever immédiatement si possible", "Sortir de la chaussée", "Reposer le casque sans inspection"],
+    correct: 3,
+    explanation: "Après une chute, même légère, le casque doit être inspecté ou remplacé. Une coque fissurée ou endommagée perd ses propriétés protectrices, parfois sans signe extérieur visible."
+  },
+  {
+    id: 57, theme: "Sécurité", difficulty: "moyen",
+    question: "L'éthylotest à bord de la moto est :",
+    options: ["Obligatoire avec amende", "Conseillé mais non sanctionné", "Interdit", "Obligatoire uniquement la nuit"],
+    correct: 1,
+    explanation: "Depuis 2020, l'obligation de posséder un éthylotest à bord n'est plus sanctionnée d'amende, mais sa présence reste conseillée pour s'auto-tester avant de prendre la route."
+  },
+
+  // ===== MÉCANIQUE MOTO (8 questions) =====
+  {
+    id: 58, theme: "Mécanique", difficulty: "facile",
+    question: "Avant chaque départ, je vérifie :",
+    options: ["Uniquement le carburant", "Pneus, freins, feux, niveaux (BIT-Phare-Pneus)", "Rien si la moto est récente", "Le rétroviseur uniquement"],
+    correct: 1,
+    explanation: "Le contrôle avant départ inclut : pneus (pression, état, usure), freins (course, plaquettes), feux et clignotants, niveaux (huile, liquide de frein), chaîne et tension. Une routine de 2 minutes qui peut sauver une vie."
+  },
+  {
+    id: 59, theme: "Mécanique", difficulty: "moyen",
+    question: "Un pneu moto présentant un témoin d'usure :",
+    options: ["Peut encore rouler 1000 km", "Doit être remplacé immédiatement", "Concerne uniquement les voitures", "Est réparable"],
+    correct: 1,
+    explanation: "Quand le témoin d'usure (TWI) est atteint (1,6 mm en France), le pneu doit être remplacé immédiatement. À moto, l'usure est cruciale car la zone de contact est minuscule (de la taille d'une carte de crédit)."
+  },
+  {
+    id: 60, theme: "Mécanique", difficulty: "moyen",
+    question: "La pression des pneus moto doit être vérifiée :",
+    options: ["Une fois par an", "Tous les mois ou avant un long trajet, à froid", "Jamais", "Uniquement par le garagiste"],
+    correct: 1,
+    explanation: "La pression des pneus se vérifie à froid (avant tout déplacement), au moins une fois par mois et avant tout long trajet. Les valeurs sont indiquées sur le réservoir ou dans le manuel. Une mauvaise pression = usure prématurée et dangerosité."
+  },
+  {
+    id: 61, theme: "Mécanique", difficulty: "facile",
+    question: "La chaîne de transmission doit être :",
+    options: ["Très tendue", "Trop lâche pour le confort", "Tendue selon la valeur préconisée par le constructeur et lubrifiée", "Remplacée chaque année"],
+    correct: 2,
+    explanation: "La tension de la chaîne se vérifie selon les indications du constructeur (généralement 25 à 40 mm de jeu). Trop tendue : risque de casse. Trop lâche : déraillement. Lubrification tous les 500 km environ."
+  },
+  {
+    id: 62, theme: "Mécanique", difficulty: "difficile",
+    question: "Les plaquettes de frein moto doivent être contrôlées :",
+    options: ["Tous les 50 000 km", "Régulièrement, surtout après l'hiver", "Une fois dans la vie de la moto", "Uniquement en cas de bruit"],
+    correct: 1,
+    explanation: "Les plaquettes s'usent progressivement et doivent être contrôlées régulièrement. La garniture minimale est de 1,5 mm. Un freinage moins efficace, un bruit métallique ou un voyant allumé sont des signaux d'alerte."
+  },
+  {
+    id: 63, theme: "Mécanique", difficulty: "moyen",
+    question: "Le contrôle technique pour les motos est obligatoire depuis :",
+    options: ["1992 (comme les voitures)", "Avril 2024", "N'existe pas", "Uniquement pour les motos de collection"],
+    correct: 1,
+    explanation: "Le contrôle technique moto est obligatoire depuis avril 2024 en France. Il concerne toutes les motos de plus de 125 cm³ et les trois-roues. Périodicité : 5 ans après la première mise en circulation, puis tous les 3 ans."
+  },
+  {
+    id: 64, theme: "Mécanique", difficulty: "facile",
+    question: "Les feux de la moto doivent être :",
+    options: ["Vérifiés uniquement la nuit", "Contrôlés régulièrement (avant, arrière, stop, clignotants)", "Vérifiés une fois par an", "Optionnels"],
+    correct: 1,
+    explanation: "Tous les feux doivent fonctionner : phare avant (croisement et route), feu arrière, feu stop, clignotants, plaque éclairée. Un seul feu défectueux est sanctionné par 68€ d'amende."
+  },
+  {
+    id: 65, theme: "Mécanique", difficulty: "moyen",
+    question: "La date limite d'utilisation d'un pneu (DOT) :",
+    options: ["N'existe pas", "Est gravée en 4 chiffres (semaine + année)", "Est valable 20 ans", "Est facultative"],
+    correct: 1,
+    explanation: "Le code DOT à 4 chiffres indique la semaine et l'année de fabrication (ex: 2324 = 23e semaine de 2024). Un pneu de plus de 5-6 ans, même peu usé, perd ses propriétés (gomme durcie). À remplacer."
+  },
+
+  // ===== AUTOROUTE (5 questions) =====
+  {
+    id: 66, theme: "Autoroute", difficulty: "facile",
+    question: "Sur autoroute par temps sec, la vitesse maximale pour une moto A2 hors permis probatoire est :",
+    options: ["110 km/h", "130 km/h", "150 km/h", "Aucune limite"],
+    correct: 1,
+    explanation: "Sur autoroute : 130 km/h par temps sec, 110 km/h par temps de pluie. En période probatoire (permis A2 jeune), la limite est de 110 km/h. Disque \"A\" obligatoire à l'arrière."
+  },
+  {
+    id: 67, theme: "Autoroute", difficulty: "moyen",
+    question: "Sur la bande d'arrêt d'urgence, je peux :",
+    options: ["Doubler les bouchons", "Circuler en cas de fatigue", "M'arrêter uniquement en cas de panne ou d'urgence", "Stationner pour téléphoner"],
+    correct: 2,
+    explanation: "La BAU est strictement réservée aux véhicules en panne, aux secours et à l'évacuation d'urgence. Y circuler ou stationner sans raison valable : 135€ d'amende et 3 points retirés."
+  },
+  {
+    id: 68, theme: "Autoroute", difficulty: "moyen",
+    question: "Sur autoroute, la distance minimale entre deux véhicules est :",
+    options: ["50 mètres", "L'équivalent de 2 secondes de trajet", "La distance minimale matérialisée par 2 traits sur la chaussée", "100 mètres"],
+    correct: 2,
+    explanation: "La distance de sécurité sur autoroute est matérialisée par les chevrons au sol (deux chevrons = bonne distance). En temps : équivalent à 2 secondes de trajet. Non-respect : 135€ d'amende et 3 points."
+  },
+  {
+    id: 69, theme: "Autoroute", difficulty: "difficile",
+    question: "Pour s'insérer sur autoroute, je dois :",
+    options: ["Forcer le passage", "Ralentir pour être prudent", "Adapter ma vitesse à celle de la voie d'insertion et insérer dans un créneau", "M'arrêter en bout de bretelle"],
+    correct: 2,
+    explanation: "L'insertion se fait en accélérant pour atteindre la vitesse de la voie principale, en repérant un créneau, et en cédant le passage aux véhicules déjà sur la voie. Ne jamais s'arrêter en bout de bretelle, sauf danger."
+  },
+  {
+    id: 70, theme: "Autoroute", difficulty: "facile",
+    question: "En période probatoire (permis A2 jeune), ma vitesse maximale sur autoroute est :",
+    options: ["90 km/h", "100 km/h", "110 km/h", "130 km/h"],
+    correct: 2,
+    explanation: "Période probatoire (3 ans, ou 2 ans avec conduite accompagnée) : 110 km/h sur autoroute, 100 km/h sur 2x2 voies, 80 km/h hors agglomération. Disque \"A\" obligatoire à l'arrière."
+  },
+
+  // ===== ANTICIPATION (5 questions) =====
+  {
+    id: 71, theme: "Anticipation", difficulty: "moyen",
+    question: "Anticiper les dangers à moto, c'est :",
+    options: ["Rouler très lentement", "Observer loin, identifier les indices et adapter sa conduite avant le danger", "Suivre le véhicule devant", "Compter sur les autres usagers"],
+    correct: 1,
+    explanation: "L'anticipation est la première qualité du motard : regarder loin (pas le sol), repérer les indices (clignotant, balle, piéton sur le bord), prévoir les comportements possibles. La règle : \"Vois loin, vois large, vois tôt\"."
+  },
+  {
+    id: 72, theme: "Anticipation", difficulty: "facile",
+    question: "À l'approche d'un passage piéton, je dois :",
+    options: ["Klaxonner pour faire passer", "Ralentir et m'arrêter si un piéton manifeste l'intention de traverser", "Continuer si la voie est libre", "Accélérer pour passer avant"],
+    correct: 1,
+    explanation: "Le code de la route impose de céder le passage aux piétons engagés ou manifestant l'intention de traverser sur un passage piéton. Sanction : 135€ d'amende et 6 points retirés. À moto, freinage progressif obligatoire."
+  },
+  {
+    id: 73, theme: "Anticipation", difficulty: "moyen",
+    question: "Devant une voiture qui ralentit sans clignotant, je dois :",
+    options: ["Doubler immédiatement", "Anticiper un changement de direction possible", "Klaxonner", "Accélérer"],
+    correct: 1,
+    explanation: "Un véhicule qui ralentit sans raison apparente peut tourner, s'arrêter ou avoir un problème. Anticiper, ralentir, augmenter la distance, et ne jamais doubler dans le doute. Les conducteurs oublient parfois leur clignotant."
+  },
+  {
+    id: 74, theme: "Anticipation", difficulty: "difficile",
+    question: "Sur une route de campagne sinueuse, je dois anticiper :",
+    options: ["Des gravillons et boue dans les virages", "Des animaux traversant", "Des véhicules agricoles lents", "Tous les éléments ci-dessus"],
+    correct: 3,
+    explanation: "Sur les routes de campagne, les dangers sont multiples : gravillons en sortie de virage, boue, gazole renversé, animaux (chevreuils, chiens), tracteurs lents. La vigilance et la modération de vitesse sont essentielles."
+  },
+  {
+    id: 75, theme: "Anticipation", difficulty: "moyen",
+    question: "À l'approche d'une école aux heures d'entrée/sortie, je dois :",
+    options: ["Continuer normalement", "Ralentir fortement et anticiper les comportements imprévisibles des enfants", "Klaxonner pour les faire dégager", "Accélérer pour éviter les bouchons"],
+    correct: 1,
+    explanation: "Les enfants sont imprévisibles : ils peuvent traverser sans regarder, courir derrière un ballon. Aux abords des écoles, vitesse réduite à 30 km/h obligatoire, vigilance maximale, regard balayant les côtés."
+  },
+
+  // ===== POSITIONNEMENT (5 questions) =====
+  {
+    id: 76, theme: "Positionnement", difficulty: "moyen",
+    question: "Sur une voie unique en agglomération, ma position à moto idéale est :",
+    options: ["Au milieu de la voie", "Légèrement à gauche pour être bien vu", "Toujours à droite", "Sur la ligne médiane"],
+    correct: 1,
+    explanation: "En agglomération, le motard se place légèrement à gauche de la voie pour être visible et anticiper les portières qui s'ouvrent côté droit. Position adaptable selon la situation : à droite pour anticiper un véhicule qui débouche à gauche."
+  },
+  {
+    id: 77, theme: "Positionnement", difficulty: "difficile",
+    question: "En sortie de virage à droite, je dois me positionner :",
+    options: ["À droite pour préparer la trajectoire suivante", "À gauche pour ouvrir l'angle de vision", "Au milieu sans changer", "Coller le bord intérieur"],
+    correct: 1,
+    explanation: "Trajectoire de sécurité : extérieur-intérieur-extérieur. En virage à droite, on entre par la gauche pour ouvrir le champ de vision, on serre l'intérieur au point de corde, on ressort à gauche. Cela améliore visibilité et adhérence."
+  },
+  {
+    id: 78, theme: "Positionnement", difficulty: "moyen",
+    question: "Sur une 2x2 voies à moto, je dois :",
+    options: ["Toujours rester sur la voie de droite", "Adapter ma voie à ma vitesse, doubler par la gauche, revenir à droite après dépassement", "Rouler au centre", "Doubler par la droite"],
+    correct: 1,
+    explanation: "Règle générale : voie la plus à droite par défaut, voies de gauche pour dépasser. Après dépassement, retour à droite. Le \"camping\" sur la voie de gauche est interdit. Dépassement par la droite : interdit (sauf circulation à files parallèles ralenties)."
+  },
+  {
+    id: 79, theme: "Positionnement", difficulty: "moyen",
+    question: "À l'arrêt à un feu rouge, ma position idéale à moto est :",
+    options: ["Très loin du véhicule devant", "À une distance permettant de voir les pneus du véhicule devant et de pouvoir s'écarter", "Coller le pare-chocs", "Sur le côté de la voie"],
+    correct: 1,
+    explanation: "À l'arrêt, on doit voir les pneus arrière du véhicule devant (environ 2 m). Cela permet de s'écarter en cas de choc arrière (un véhicule qui n'aurait pas vu le feu) et de manœuvrer si besoin."
+  },
+  {
+    id: 80, theme: "Passager", difficulty: "facile",
+    question: "Pour transporter un passager à moto, je dois disposer :",
+    options: ["Du permis A2 obligatoirement depuis plus de 2 ans", "D'un siège passager, repose-pieds passager et poignée de maintien ou ceinture", "D'une moto neuve", "D'une assurance spéciale"],
+    correct: 1,
+    explanation: "Le passager doit avoir un siège, des repose-pieds et une poignée ou ceinture. Casque et gants CE obligatoires pour lui aussi. Aucune limite d'âge sauf le bon sens (les enfants doivent toucher les repose-pieds). Pas d'attente de 2 ans en A2."
+  }
+];
+
+console.log("Base de questions chargée :", window.QUESTIONS_DB.length, "questions");
+
+</script>
+<script>
+// ============== ICÔNES SVG ==============
+const ICON = {
+  home: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>',
+  target: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+  exam: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+  chart: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V3M3 21h18M7 16l4-5 4 3 5-7"/></svg>',
+  user: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>',
+  flame: '<svg class="icon-svg" viewBox="0 0 24 24" fill="#EF9F27" stroke="#EF9F27" stroke-width="1.5"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4-1 3 1 4 2 4 0-3-1-7 1-11z"/></svg>',
+  star: '<svg class="icon-svg" viewBox="0 0 24 24" fill="#5DCAA5" stroke="#5DCAA5" stroke-width="1.5"><polygon points="12,2 15,9 22,10 17,15 18,22 12,18 6,22 7,15 2,10 9,9"/></svg>',
+  check: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="5,12 10,17 19,7"/></svg>',
+  x: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>',
+  arrow: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></svg>',
+  refresh: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21,8 21,3 16,3"/><path d="M21 8a9 9 0 1 0-3 8"/></svg>',
+  play: '<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>',
+  bulb: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#EF9F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 13c1 1 1 2 1 3h6c0-1 0-2 1-3a7 7 0 0 0-4-13z"/></svg>',
+  bike: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M8 17h6l3-7h-2"/><path d="M14 6h-3"/></svg>',
+  trophy: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5a2 2 0 0 0 3 5"/><path d="M16 6h3a2 2 0 0 1-3 5"/><path d="M9 17h6"/><path d="M12 14v3"/></svg>',
+  trend: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22,7 13,16 9,12 2,19"/><polyline points="16,7 22,7 22,13"/></svg>',
+  bell: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M14 21a2 2 0 0 1-4 0"/></svg>',
+  cal: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>',
+  dl: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><polyline points="6,11 12,17 18,11"/><line x1="3" y1="21" x2="21" y2="21"/></svg>',
+  chevR: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg>',
+  spark: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="#5DCAA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.5 5.5l2 2M16.5 16.5l2 2M5.5 18.5l2-2M16.5 7.5l2-2"/></svg>',
+  clock: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15,15"/></svg>',
+  bookmark: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4z"/></svg>',
+  filter: '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3,4 21,4 14,13 14,21 10,19 10,13"/></svg>'
+};
+
+// Pictogrammes par thème (panneaux et symboles)
+function themeIcon(theme) {
+  const map = {
+    "Panneaux": '<svg class="sign" viewBox="0 0 64 64"><polygon points="20,8 44,8 56,20 56,44 44,56 20,56 8,44 8,20" fill="#E24B4A" stroke="#fff" stroke-width="2"/><text x="32" y="38" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Arial">STOP</text></svg>',
+    "Circulation": '<svg class="sign" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#378ADD"/><path d="M20 32 L44 32 M36 24 L44 32 L36 40" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "Équipements": '<svg class="sign" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#0F2A22"/><path d="M20 38 Q20 22 32 22 Q44 22 44 38 L44 42 L20 42 Z" fill="none" stroke="#5DCAA5" stroke-width="2.5"/><rect x="22" y="34" width="20" height="4" fill="#5DCAA5" opacity="0.4"/></svg>',
+    "Freinage": '<svg class="sign" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#2A1F0A"/><circle cx="32" cy="32" r="14" fill="none" stroke="#EF9F27" stroke-width="2.5"/><circle cx="32" cy="32" r="5" fill="#EF9F27"/><line x1="32" y1="14" x2="32" y2="20" stroke="#EF9F27" stroke-width="2.5"/><line x1="32" y1="44" x2="32" y2="50" stroke="#EF9F27" stroke-width="2.5"/></svg>',
+    "Visibilité": '<svg class="sign" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#0F1F2E"/><path d="M14 32 Q32 18 50 32 Q32 46 14 32 Z" fill="none" stroke="#85B7EB" stroke-width="2.5"/><circle cx="32" cy="32" r="6" fill="#85B7EB"/></svg>',
+    "Météo": '<svg class="sign" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#0F1F2E"/><path d="M22 30c-2 0-4 2-4 4s2 4 4 4h20c3 0 5-2 5-5s-2-5-5-5c0-4-3-7-7-7s-7 3-7 7c-3 0-6 1-6 2z" fill="#85B7EB"/><line x1="24" y1="44" x2="22" y2="50" stroke="#85B7EB" stroke-width="2"/><line x1="32" y1="44" x2="30" y2="50" stroke="#85B7EB" stroke-width="2"/><line x1="40" y1="44" x2="38" y2="50" stroke="#85B7EB" stroke-width="2"/></svg>',
+    "Alcool": '<svg class="sign" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#E24B4A" stroke-width="4"/><path d="M22 22h20l-3 12c0 4-3 6-7 6s-7-2-7-6z" fill="none" stroke="#000" stroke-width="2"/><line x1="14" y1="14" x2="50" y2="50" stroke="#E24B4A" stroke-width="4"/></svg>',
+    "Sécurité": '<svg class="sign" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#2A1313"/><path d="M32 14l16 8v12c0 10-7 15-16 18-9-3-16-8-16-18V22z" fill="none" stroke="#F09595" stroke-width="2.5"/><polyline points="24,32 30,38 42,26" fill="none" stroke="#F09595" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "Mécanique": '<svg class="sign" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#1A1A2E"/><path d="M32 18a14 14 0 1 0 0 28 14 14 0 0 0 0-28zm0 4l3 4-3 3-3-3zm-10 10l4-3 3 3-3 3zm10 10l-3-4 3-3 3 3zm10-10l-4 3-3-3 3-3z" fill="#9FE1CB"/><circle cx="32" cy="32" r="3" fill="#1A1A2E"/></svg>',
+    "Autoroute": '<svg class="sign" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="4" fill="#1D9E75"/><text x="32" y="40" text-anchor="middle" fill="white" font-size="28" font-weight="700" font-family="Arial">A</text></svg>',
+    "Anticipation": '<svg class="sign" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#0F1F2E"/><circle cx="32" cy="32" r="3" fill="#85B7EB"/><circle cx="32" cy="32" r="10" fill="none" stroke="#85B7EB" stroke-width="2"/><circle cx="32" cy="32" r="18" fill="none" stroke="#85B7EB" stroke-width="2" opacity="0.5"/></svg>',
+    "Positionnement": '<svg class="sign" viewBox="0 0 64 64"><rect x="14" y="6" width="36" height="52" rx="4" fill="#1A2E3E"/><line x1="32" y1="6" x2="32" y2="58" stroke="white" stroke-width="2" stroke-dasharray="4 4"/><circle cx="22" cy="40" r="4" fill="#5DCAA5"/></svg>',
+    "Passager": '<svg class="sign" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#2A1F2E"/><circle cx="24" cy="22" r="4" fill="#ED93B1"/><circle cx="40" cy="22" r="4" fill="#ED93B1"/><path d="M16 50c0-8 7-12 16-12s16 4 16 12" fill="#ED93B1"/></svg>'
+  };
+  return map[theme] || map["Panneaux"];
+}
+
+// ============== STATE & STORAGE ==============
+const STORAGE_KEY = "codemoto_etm_v1";
+let state = {
+  tab: "home",
+  view: null,
+  user: { name: "Pilote", level: 1, xp: 0, streak: 0, lastSession: null, examDate: null, onboarded: false },
+  history: [],
+  errors: [],
+  bookmarks: [],
+  exams: [],
+  themeStats: {}
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) state = { ...state, ...JSON.parse(saved) };
+  } catch(e) { console.warn("Storage error", e); }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e) { console.warn("Save error", e); }
+}
+
+// ============== QUIZ ENGINE ==============
+let quiz = null;
+function startQuiz(opts) {
+  let pool = window.QUESTIONS_DB.slice();
+  if (opts.theme) pool = pool.filter(q => q.theme === opts.theme);
+  if (opts.bookmarksOnly) pool = pool.filter(q => state.bookmarks.includes(q.id));
+  if (opts.errorsOnly) pool = pool.filter(q => state.errors.includes(q.id));
+
+  pool = shuffle(pool);
+  const limit = opts.exam ? 40 : Math.min(opts.limit || 10, pool.length);
+  if (opts.exam) {
+    // Pour examen blanc on prend toutes les questions disponibles, jusqu'à 40
+    pool = pool.slice(0, Math.min(40, pool.length));
+  } else {
+    pool = pool.slice(0, limit);
+  }
+
+  if (pool.length === 0) {
+    showToast("Aucune question disponible pour ce filtre");
+    return;
+  }
+
+  quiz = {
+    questions: pool,
+    index: 0,
+    answers: [],
+    selected: null,
+    answered: false,
+    isExam: !!opts.exam,
+    timeLeft: opts.exam ? 30 : null,
+    timerId: null,
+    startTime: Date.now(),
+    title: opts.title || (opts.theme || "Entraînement")
+  };
+  if (opts.exam) startExamTimer();
+  state.view = "quiz";
+  render();
+}
+
+function startExamTimer() {
+  if (quiz.timerId) clearInterval(quiz.timerId);
+  quiz.timerId = setInterval(() => {
+    if (!quiz || !quiz.isExam) return;
+    quiz.timeLeft--;
+    if (quiz.timeLeft <= 0) {
+      // Temps écoulé : valider sans réponse
+      quiz.answers.push({ q: quiz.questions[quiz.index], selected: null, correct: false });
+      nextQuestion();
+    } else {
+      // Mise à jour partielle de l'affichage du timer
+      const t = document.getElementById("timer-display");
+      if (t) {
+        const m = Math.floor(quiz.timeLeft / 60);
+        const s = quiz.timeLeft % 60;
+        t.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        t.parentElement.classList.toggle("warning", quiz.timeLeft < 10);
+      }
+    }
+  }, 1000);
+}
+
+function selectAnswer(i) {
+  if (!quiz) return;
+  if (quiz.answered && !quiz.isExam) return;
+  quiz.selected = i;
+  if (!quiz.isExam) render();
+  else renderQuizScreen();
+}
+
+function validateAnswer() {
+  if (!quiz || quiz.selected === null) return;
+  quiz.answered = true;
+  const q = quiz.questions[quiz.index];
+  const correct = quiz.selected === q.correct;
+  quiz.answers.push({ q, selected: quiz.selected, correct });
+  if (!correct && !state.errors.includes(q.id)) state.errors.push(q.id);
+  if (correct) state.errors = state.errors.filter(id => id !== q.id);
+  saveState();
+  render();
+}
+
+function nextQuestion() {
+  if (!quiz) return;
+  // Pour l'examen : on enregistre la réponse au moment de passer
+  if (quiz.isExam && !quiz.answered) {
+    const q = quiz.questions[quiz.index];
+    const correct = quiz.selected === q.correct;
+    quiz.answers.push({ q, selected: quiz.selected, correct });
+    if (!correct && quiz.selected !== null && !state.errors.includes(q.id)) state.errors.push(q.id);
+  }
+  quiz.index++;
+  quiz.selected = null;
+  quiz.answered = false;
+  if (quiz.isExam) quiz.timeLeft = 30;
+  if (quiz.index >= quiz.questions.length) endQuiz();
+  else render();
+}
+
+function endQuiz() {
+  if (quiz.timerId) { clearInterval(quiz.timerId); quiz.timerId = null; }
+  const score = quiz.answers.filter(a => a.correct).length;
+  const total = quiz.questions.length;
+  const duration = Math.round((Date.now() - quiz.startTime) / 1000);
+
+  // Sauvegarder
+  const result = {
+    date: new Date().toISOString(),
+    score, total,
+    isExam: quiz.isExam,
+    title: quiz.title,
+    duration,
+    pct: Math.round((score / total) * 100)
+  };
+  state.history.unshift(result);
+  if (state.history.length > 50) state.history = state.history.slice(0, 50);
+  if (quiz.isExam) {
+    state.exams.unshift(result);
+    if (state.exams.length > 20) state.exams = state.exams.slice(0, 20);
+  }
+
+  // XP : 5 XP / bonne réponse, +10 si réussite parfaite, +20 si examen >= 35
+  let xpGained = score * 5;
+  if (score === total) xpGained += 10;
+  if (quiz.isExam && score >= 35) xpGained += 20;
+  state.user.xp += xpGained;
+  // Niveau : 100 XP par niveau au début, montant
+  const newLevel = Math.floor(state.user.xp / 200) + 1;
+  if (newLevel > state.user.level) {
+    state.user.level = newLevel;
+    showToast(`🎉 Niveau ${newLevel} atteint !`);
+  }
+
+  // Streak
+  const today = new Date().toDateString();
+  const last = state.user.lastSession;
+  if (last !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    if (last === yesterday) state.user.streak++;
+    else state.user.streak = 1;
+    state.user.lastSession = today;
+  }
+
+  // Stats par thème
+  for (const a of quiz.answers) {
+    const t = a.q.theme;
+    if (!state.themeStats[t]) state.themeStats[t] = { correct: 0, total: 0 };
+    state.themeStats[t].total++;
+    if (a.correct) state.themeStats[t].correct++;
+  }
+
+  saveState();
+  state.view = "result";
+  render();
+}
+
+function backToHome() {
+  if (quiz && quiz.timerId) clearInterval(quiz.timerId);
+  quiz = null;
+  state.view = null;
+  render();
+}
+
+function toggleBookmark(qid) {
+  if (state.bookmarks.includes(qid)) {
+    state.bookmarks = state.bookmarks.filter(id => id !== qid);
+  } else {
+    state.bookmarks.push(qid);
+  }
+  saveState();
+  render();
+}
+
+// ============== HELPERS ==============
+function shuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+function showToast(msg) {
+  const t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add("show"));
+  setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 300); }, 2200);
+}
+
+function escape(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function getThemes() {
+  const themes = {};
+  for (const q of window.QUESTIONS_DB) {
+    if (!themes[q.theme]) themes[q.theme] = { name: q.theme, count: 0 };
+    themes[q.theme].count++;
+  }
+  return Object.values(themes).map(t => {
+    const stats = state.themeStats[t.name];
+    t.mastery = stats && stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
+    t.attempted = stats ? stats.total : 0;
+    return t;
+  });
+}
+
+function getOverallStats() {
+  const all = state.history;
+  if (all.length === 0) return { sessions: 0, avgPct: 0, totalQ: 0, ready: 0 };
+  const sessions = all.length;
+  const totalQ = all.reduce((s, h) => s + h.total, 0);
+  const totalCorrect = all.reduce((s, h) => s + h.score, 0);
+  const avgPct = Math.round((totalCorrect / totalQ) * 100);
+  // Préparation : moyenne des 5 derniers examens, capé à 100
+  const last5Exams = state.exams.slice(0, 5);
+  const ready = last5Exams.length > 0
+    ? Math.round(last5Exams.reduce((s, e) => s + e.pct, 0) / last5Exams.length)
+    : Math.min(avgPct, 95);
+  return { sessions, avgPct, totalQ, ready };
+}
+
+// ============== RENDER ==============
+const app = document.getElementById("app");
+
+function render() {
+  if (!state.user.onboarded) { renderOnboarding(); return; }
+  if (state.view === "quiz") { renderQuizScreen(); return; }
+  if (state.view === "result") { renderResult(); return; }
+
+  let content = "";
+  if (state.tab === "home") content = renderHome();
+  else if (state.tab === "train") content = renderTrain();
+  else if (state.tab === "exam") content = renderExam();
+  else if (state.tab === "stats") content = renderStats();
+  else if (state.tab === "profile") content = renderProfile();
+
+  app.innerHTML = `<div class="screen">${content}</div>${renderNav()}`;
+  bindNav();
+}
+
+function renderNav() {
+  const tabs = [
+    { id: "home", icon: ICON.home, label: "Accueil" },
+    { id: "train", icon: ICON.target, label: "Réviser" },
+    { id: "exam", icon: ICON.exam, label: "Examen" },
+    { id: "stats", icon: ICON.chart, label: "Stats" },
+    { id: "profile", icon: ICON.user, label: "Profil" }
+  ];
+  return `<nav class="nav-bar">${tabs.map(t =>
+    `<button class="nav-btn ${state.tab === t.id ? 'active' : ''}" data-tab="${t.id}">
+      ${t.icon}<span>${t.label}</span>
+    </button>`
+  ).join("")}</nav>`;
+}
+
+function bindNav() {
+  document.querySelectorAll("[data-tab]").forEach(b => {
+    b.onclick = () => { state.tab = b.dataset.tab; state.view = null; render(); };
+  });
+}
+
+// --- ONBOARDING ---
+function renderOnboarding() {
+  app.innerHTML = `
+    <div class="screen" style="padding-top: 40px;">
+      <div style="text-align:center; margin-bottom: 32px;">
+        <div style="width: 88px; height: 88px; margin: 0 auto 20px; background: var(--accent); border-radius: 22px; display: flex; align-items: center; justify-content: center;">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#04261D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M8 17h6l3-7h-2"/><path d="M14 6h-3"/>
+          </svg>
+        </div>
+        <h1>Code Moto ETM</h1>
+        <p class="muted">Ton entraînement permis A2</p>
+      </div>
+
+      <div class="install-hint">
+        <b>📱 Pour installer comme app :</b><br>
+        <b>iPhone :</b> appuie sur le bouton Partager puis "Sur l'écran d'accueil".<br>
+        <b>Android :</b> menu ⋮ puis "Ajouter à l'écran d'accueil".
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h3>Comment je m'appelle ?</h3>
+          <input id="name-in" type="text" placeholder="Ton prénom" value="${escape(state.user.name)}"
+            style="width:100%; margin-top:10px; padding:12px; background:var(--bg-card); border:0.5px solid var(--border); border-radius:10px; color:var(--text); font-size:15px; font-family:inherit;">
+        </div>
+        <div class="card">
+          <h3>Date prévue de l'examen</h3>
+          <input id="date-in" type="date" value="${state.user.examDate || ''}"
+            style="width:100%; margin-top:10px; padding:12px; background:var(--bg-card); border:0.5px solid var(--border); border-radius:10px; color:var(--text); font-size:15px; font-family:inherit;">
+        </div>
+        <div class="card">
+          <h3>Mon niveau actuel</h3>
+          <div class="stack" style="margin-top: 10px; gap: 8px;">
+            <button class="btn btn-ghost level-btn" data-level="debutant">🚦 Débutant</button>
+            <button class="btn btn-ghost level-btn" data-level="intermediaire">🛣️ Intermédiaire</button>
+            <button class="btn btn-ghost level-btn" data-level="pret">🏁 Prêt pour l'examen</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="finish-onboard" style="margin-top: 20px;">
+        C'est parti !
+      </button>
+      <p class="dim" style="text-align:center; margin-top: 14px;">${window.QUESTIONS_DB.length} questions • Tout en local • Sans compte</p>
+    </div>
+  `;
+  document.querySelectorAll(".level-btn").forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll(".level-btn").forEach(x => x.classList.remove("btn-primary"));
+      b.classList.add("btn-primary");
+      b.classList.remove("btn-ghost");
+      state.user.startLevel = b.dataset.level;
+    };
+  });
+  document.getElementById("finish-onboard").onclick = () => {
+    const name = document.getElementById("name-in").value.trim();
+    const date = document.getElementById("date-in").value;
+    if (name) state.user.name = name;
+    if (date) state.user.examDate = date;
+    state.user.onboarded = true;
+    saveState();
+    render();
+  };
+}
+
+// --- HOME ---
+function renderHome() {
+  const stats = getOverallStats();
+  const themes = getThemes();
+  const weakThemes = themes.filter(t => t.attempted > 0 && t.mastery < 70).slice(0, 3);
+  const recommendation = weakThemes[0] || themes[Math.floor(Math.random() * themes.length)];
+
+  const examDateText = state.user.examDate ? (() => {
+    const d = new Date(state.user.examDate);
+    const days = Math.ceil((d - Date.now()) / 86400000);
+    if (days < 0) return "Date d'examen passée";
+    if (days === 0) return "Examen aujourd'hui !";
+    if (days === 1) return "Examen demain";
+    return `Dans ${days} jours`;
+  })() : null;
+
+  const ringFill = 188.5 - (stats.ready / 100) * 188.5;
+
+  return `
+    <div class="between" style="margin-bottom: 18px;">
+      <div>
+        <p class="muted">${getGreeting()}, ${escape(state.user.name)}</p>
+        <h1 style="font-size: 20px;">Prêt pour ta session ?</h1>
+      </div>
+      <div style="width:44px; height:44px; border-radius:12px; background:var(--accent); display:flex; align-items:center; justify-content:center; color:#04261D;">
+        ${ICON.bike}
+      </div>
+    </div>
+
+    ${examDateText ? `<div class="card-accent" style="margin-bottom:14px; display:flex; align-items:center; gap:12px;">
+      ${ICON.cal}<div><p style="font-weight:600; font-size:14px;">${examDateText}</p>
+      <p class="muted" style="font-size:11px;">Date d'examen prévue</p></div></div>` : ""}
+
+    <div class="card-accent" style="margin-bottom:14px;">
+      <div class="between">
+        <div>
+          <p style="font-size:11px; color:var(--accent-light); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">Préparation examen</p>
+          <p style="font-size:32px; font-weight:600;">${stats.ready}%</p>
+          <p style="font-size:11px; color:var(--accent-light); margin-top:4px;">${stats.sessions} session${stats.sessions > 1 ? 's' : ''} • ${stats.totalQ} questions</p>
+        </div>
+        <svg width="80" height="80" class="ring-svg">
+          <circle cx="40" cy="40" r="30" class="ring-track"/>
+          <circle cx="40" cy="40" r="30" class="ring-fill" stroke-dasharray="188.5" stroke-dashoffset="${ringFill}"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px;">
+      <div class="card"><div class="row" style="gap:6px;">${ICON.flame}<p class="stat-num">${state.user.streak}</p></div><p class="stat-lbl">Série quotidienne</p></div>
+      <div class="card"><div class="row" style="gap:6px;">${ICON.star}<p class="stat-num">${stats.avgPct}%</p></div><p class="stat-lbl">Score moyen</p></div>
+    </div>
+
+    <button class="btn btn-primary" id="quick-start" style="margin-bottom: 14px;">
+      ${ICON.play} Démarrer 10 questions aléatoires
+    </button>
+
+    <h3 style="margin: 16px 0 10px;">Recommandé pour toi</h3>
+    <div class="card" style="margin-bottom: 14px; cursor: pointer;" id="rec-card">
+      <div class="row" style="gap:14px;">
+        ${themeIcon(recommendation.name)}
+        <div style="flex:1;">
+          <div class="between" style="margin-bottom: 6px;">
+            <p style="font-weight:600;">${recommendation.name}</p>
+            <span class="pill ${recommendation.mastery < 50 ? 'pill-red' : recommendation.mastery < 75 ? 'pill-amber' : 'pill-teal'}">${recommendation.mastery}%</span>
+          </div>
+          <p class="muted">${recommendation.attempted > 0 ? `${recommendation.attempted} questions tentées` : "À découvrir"}</p>
+        </div>
+        ${ICON.chevR}
+      </div>
+    </div>
+
+    ${state.errors.length > 0 ? `
+      <div class="card" style="margin-bottom: 14px; cursor: pointer;" id="errors-card">
+        <div class="row" style="gap:12px;">
+          <div style="width:48px; height:48px; border-radius:14px; background:var(--error-bg); display:flex; align-items:center; justify-content:center; color:var(--error);">
+            ${ICON.refresh}
+          </div>
+          <div style="flex:1;">
+            <p style="font-weight:600;">Revoir mes erreurs</p>
+            <p class="muted">${state.errors.length} question${state.errors.length > 1 ? 's' : ''} à retravailler</p>
+          </div>
+          ${ICON.chevR}
+        </div>
+      </div>
+    ` : ""}
+
+    <div class="card" style="display:flex; gap:12px;">
+      <div style="width:36px; height:36px; border-radius:10px; background:var(--accent-bg); display:flex; align-items:center; justify-content:center;">${ICON.spark}</div>
+      <div>
+        <p style="font-size:12px; font-weight:600;">Conseil du jour</p>
+        <p class="muted" style="line-height:1.5; margin-top:4px;">${getDailyTip()}</p>
+      </div>
+    </div>
+  `;
+}
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 6) return "Bonne nuit";
+  if (h < 12) return "Bonjour";
+  if (h < 18) return "Bon après-midi";
+  return "Bonsoir";
+}
+function getDailyTip() {
+  const tips = [
+    "À moto, regarde loin : ton regard guide ta trajectoire. Plus tu fixes le sol, plus tu te crispes.",
+    "Le freinage à moto se joue sur l'avant. 70% avant, 30% arrière sur sol sec.",
+    "Sur autoroute par temps de pluie, vitesse réduite à 110 km/h et distance doublée.",
+    "Les angles morts des poids lourds sont énormes. Si tu ne vois pas le rétroviseur, le chauffeur ne te voit pas.",
+    "L'inter-files est autorisée à titre expérimental dans 21 départements, à 50 km/h max.",
+    "Casque non attaché = pas de casque légalement. La jugulaire doit être bien serrée.",
+    "Avant chaque départ : pression pneus, niveau d'huile, freins, feux. 2 minutes qui sauvent une vie."
+  ];
+  return tips[new Date().getDate() % tips.length];
+}
+
+// --- TRAIN ---
+function renderTrain() {
+  const themes = getThemes();
+  return `
+    <h1>Réviser par thème</h1>
+    <p class="muted" style="margin-bottom: 16px;">Choisis un thème pour t'entraîner</p>
+
+    ${state.bookmarks.length > 0 || state.errors.length > 0 ? `
+      <div class="grid-2" style="margin-bottom: 16px;">
+        ${state.errors.length > 0 ? `
+          <div class="card" id="quiz-errors" style="cursor:pointer;">
+            <div class="row" style="gap:8px; margin-bottom:6px;">${ICON.refresh}<span class="pill pill-red">${state.errors.length}</span></div>
+            <p style="font-size:13px; font-weight:600;">Mes erreurs</p>
+            <p class="muted" style="font-size:11px;">À revoir</p>
+          </div>` : ''}
+        ${state.bookmarks.length > 0 ? `
+          <div class="card" id="quiz-bookmarks" style="cursor:pointer;">
+            <div class="row" style="gap:8px; margin-bottom:6px;">${ICON.bookmark}<span class="pill pill-info">${state.bookmarks.length}</span></div>
+            <p style="font-size:13px; font-weight:600;">Mes favoris</p>
+            <p class="muted" style="font-size:11px;">Marqués</p>
+          </div>` : ''}
+      </div>
+    ` : ''}
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      ${themes.map(t => `
+        <div class="card theme-card" data-theme="${escape(t.name)}" style="cursor:pointer;">
+          <div style="display:flex; justify-content:center; margin-bottom:10px;">${themeIcon(t.name)}</div>
+          <p style="font-size:13px; font-weight:600; text-align:center; margin-bottom:6px;">${t.name}</p>
+          <div class="progress" style="margin-bottom:4px;">
+            <div class="progress-fill" style="width:${t.mastery}%; background:${t.mastery > 75 ? 'var(--accent)' : t.mastery > 50 ? 'var(--warn)' : 'var(--error)'};"></div>
+          </div>
+          <p style="font-size:10px; color:var(--text-muted); text-align:center;">${t.mastery}% • ${t.count} questions</p>
+        </div>
+      `).join("")}
+    </div>
+
+    <button class="btn btn-primary" id="random-quiz">
+      ${ICON.target} Quiz aléatoire 10 questions
+    </button>
+    <button class="btn btn-ghost" id="random-quiz-20" style="margin-top:8px;">
+      Quiz aléatoire 20 questions
+    </button>
+  `;
+}
+
+// --- EXAM ---
+function renderExam() {
+  return `
+    <h1>Examen blanc</h1>
+    <p class="muted" style="margin-bottom: 16px;">Conditions réelles du Code Moto ETM</p>
+
+    <div class="card-accent" style="margin-bottom:14px;">
+      <div class="row" style="gap:10px; margin-bottom:14px;">
+        ${ICON.exam}<p style="font-weight:600;">Simulation officielle</p>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); text-align:center; gap:8px;">
+        <div><p class="stat-num">40</p><p class="stat-lbl">questions</p></div>
+        <div><p class="stat-num">30s</p><p class="stat-lbl">par question</p></div>
+        <div><p class="stat-num">35/40</p><p class="stat-lbl">pour valider</p></div>
+      </div>
+    </div>
+
+    ${window.QUESTIONS_DB.length < 40 ? `
+      <div class="card" style="margin-bottom:14px; border-color: var(--warn);">
+        <p class="muted" style="font-size: 12px;">⚠️ Note : la base actuelle contient ${window.QUESTIONS_DB.length} questions. L'examen utilisera ce maximum.</p>
+      </div>` : ""}
+
+    <button class="btn btn-primary" id="start-exam" style="margin-bottom: 16px;">
+      ${ICON.play} Démarrer l'examen
+    </button>
+
+    ${state.exams.length > 0 ? `
+      <h3 style="margin: 20px 0 10px;">Mes derniers examens</h3>
+      <div class="stack">
+        ${state.exams.slice(0, 5).map(e => `
+          <div class="card">
+            <div class="between">
+              <div>
+                <p style="font-weight:600;">${formatDate(e.date)}</p>
+                <p class="dim">${Math.floor(e.duration/60)} min ${e.duration%60}s</p>
+              </div>
+              <span class="pill ${e.score >= 35 ? 'pill-teal' : 'pill-amber'}">
+                ${e.score}/${e.total} ${e.score >= 35 ? '· Admis' : '· Échec'}
+              </span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    ` : `<p class="muted" style="text-align:center; padding:20px;">Aucun examen passé. Lance ton premier !</p>`}
+  `;
+}
+
+function formatDate(iso) {
+  const d = new Date(iso);
+  const today = new Date();
+  const yesterday = new Date(Date.now() - 86400000);
+  if (d.toDateString() === today.toDateString()) return `Aujourd'hui ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  if (d.toDateString() === yesterday.toDateString()) return `Hier ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+}
+
+// --- QUIZ SCREEN ---
+function renderQuizScreen() {
+  if (!quiz) { backToHome(); return; }
+  const q = quiz.questions[quiz.index];
+  const isExam = quiz.isExam;
+  const showAnswer = quiz.answered && !isExam;
+
+  let html = `
+    <div class="screen">
+      <div class="between" style="margin-bottom: 14px;">
+        <button class="btn-icon" id="back-quiz">${ICON.x}</button>
+        <p style="font-size:13px;"><b>${quiz.index + 1}</b><span class="muted">/${quiz.questions.length}</span></p>
+        ${isExam
+          ? `<div class="timer-pill"><span id="timer-display">00:${String(quiz.timeLeft).padStart(2,'0')}</span></div>`
+          : `<button class="btn-icon" id="bookmark-q" style="${state.bookmarks.includes(q.id) ? 'color: var(--info); border-color: var(--info);' : ''}">${ICON.bookmark}</button>`
+        }
+      </div>
+
+      <div class="progress" style="margin-bottom: 16px;">
+        <div class="progress-fill" style="width: ${(quiz.index / quiz.questions.length) * 100}%;"></div>
+      </div>
+
+      <div class="card" style="margin-bottom: 14px;">
+        <div class="row" style="gap:14px; margin-bottom: 12px;">
+          ${themeIcon(q.theme)}
+          <div style="flex:1;">
+            <span class="pill pill-teal" style="margin-bottom:6px; display:inline-block;">${q.theme}</span>
+            <p style="font-size:15px; font-weight:500; margin-top:6px; line-height:1.4;">${escape(q.question)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack" style="gap: 8px;">
+        ${q.options.map((opt, i) => {
+          let cls = "qcm";
+          if (showAnswer) {
+            if (i === q.correct) cls += " correct";
+            else if (i === quiz.selected) cls += " wrong";
+          } else if (quiz.selected === i) {
+            cls += " selected";
+          }
+          return `
+            <div class="${cls}" data-opt="${i}">
+              <div class="qcm-letter">${String.fromCharCode(65 + i)}</div>
+              <span style="flex:1;">${escape(opt)}</span>
+              ${showAnswer && i === q.correct ? `<span style="color:var(--accent-light);">${ICON.check}</span>` : ''}
+              ${showAnswer && i === quiz.selected && i !== q.correct ? `<span style="color:var(--error);">${ICON.x}</span>` : ''}
+            </div>`;
+        }).join("")}
+      </div>
+
+      ${showAnswer ? `
+        <div class="card" style="margin-top: 14px; border-color: ${quiz.selected === q.correct ? 'var(--accent)' : 'var(--warn)'};">
+          <div class="row" style="gap:8px; margin-bottom: 6px;">
+            ${ICON.bulb}<p style="font-weight:600; font-size:13px;">Explication</p>
+          </div>
+          <p class="muted" style="line-height: 1.5; color: var(--text);">${escape(q.explanation)}</p>
+        </div>
+        <button class="btn btn-primary" id="next-q" style="margin-top: 14px;">
+          ${quiz.index === quiz.questions.length - 1 ? 'Voir mes résultats' : 'Question suivante'} ${ICON.arrow}
+        </button>
+      ` : isExam ? `
+        <button class="btn btn-primary" id="next-q-exam" style="margin-top: 14px;" ${quiz.selected === null ? 'disabled' : ''}>
+          ${quiz.index === quiz.questions.length - 1 ? 'Terminer l\'examen' : 'Question suivante'}
+        </button>
+      ` : `
+        <button class="btn btn-primary" id="validate-q" style="margin-top: 14px;" ${quiz.selected === null ? 'disabled' : ''}>
+          Valider ma réponse
+        </button>
+      `}
+    </div>
+  `;
+  app.innerHTML = html;
+  bindQuizScreen();
+}
+
+function bindQuizScreen() {
+  document.getElementById("back-quiz").onclick = () => {
+    if (confirm("Quitter ? Ta progression ne sera pas sauvegardée.")) backToHome();
+  };
+  const bk = document.getElementById("bookmark-q");
+  if (bk) bk.onclick = () => toggleBookmark(quiz.questions[quiz.index].id);
+
+  document.querySelectorAll("[data-opt]").forEach(el => {
+    el.onclick = () => selectAnswer(parseInt(el.dataset.opt));
+  });
+  const v = document.getElementById("validate-q");
+  if (v) v.onclick = validateAnswer;
+  const n = document.getElementById("next-q");
+  if (n) n.onclick = nextQuestion;
+  const ne = document.getElementById("next-q-exam");
+  if (ne) ne.onclick = nextQuestion;
+}
+
+// --- RESULT ---
+function renderResult() {
+  if (!quiz) { backToHome(); return; }
+  const score = quiz.answers.filter(a => a.correct).length;
+  const total = quiz.questions.length;
+  const pct = Math.round((score / total) * 100);
+  const passed = quiz.isExam ? score >= 35 : pct >= 80;
+  const duration = Math.round((Date.now() - quiz.startTime) / 1000);
+
+  let html = `
+    <div class="screen" style="text-align: center; padding-top: 30px;">
+      <div style="width:100px; height:100px; margin:0 auto 20px; border-radius:50%; background:${passed ? 'var(--accent-bg)' : 'var(--warn-bg)'}; display:flex; align-items:center; justify-content:center;">
+        ${passed
+          ? `<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--accent-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H5a2 2 0 0 0 3 5"/><path d="M16 6h3a2 2 0 0 1-3 5"/><path d="M9 17h6"/><path d="M12 14v3"/></svg>`
+          : `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15,15"/></svg>`
+        }
+      </div>
+      <h1 style="font-size: 26px;">${passed ? 'Bravo !' : 'Continue !'}</h1>
+      <p class="muted" style="margin-bottom: 20px;">${quiz.isExam ? "Examen blanc" : quiz.title}</p>
+
+      <p style="font-size: 56px; font-weight: 600; color: ${passed ? 'var(--accent-light)' : 'var(--warn)'}; line-height: 1;">${score}<span style="font-size: 22px; color: var(--text-muted); font-weight: 400;">/${total}</span></p>
+      <p style="font-size: 14px; color: var(--text-muted); margin-top: 4px;">${pct}% de réussite • ${Math.floor(duration/60)} min ${duration%60}s</p>
+
+      ${quiz.isExam ? `<div class="card-accent" style="margin: 20px 0; text-align:center;">
+        <p style="font-weight:600; color: ${passed ? 'var(--accent-light)' : 'var(--warn)'};">${passed ? '✓ Examen validé' : '✗ Examen non validé'}</p>
+        <p class="muted" style="font-size: 12px; margin-top: 4px;">Seuil de réussite : 35/40</p>
+      </div>` : ''}
+
+      <div class="grid-2" style="margin: 20px 0; text-align: left;">
+        <div class="card">
+          <p class="stat-num" style="color: var(--accent-light);">${score}</p>
+          <p class="stat-lbl">Bonnes réponses</p>
+        </div>
+        <div class="card">
+          <p class="stat-num" style="color: ${score === total ? 'var(--accent)' : '#F09595'};">${total - score}</p>
+          <p class="stat-lbl">À revoir</p>
+        </div>
+      </div>
+
+      ${total - score > 0 ? `
+        <details class="card" style="text-align: left; margin-bottom: 14px;">
+          <summary class="row" style="justify-content: space-between;">
+            <span style="font-weight:600;">Voir mes erreurs (${total - score})</span>
+            ${ICON.chevR}
+          </summary>
+          <div class="stack" style="margin-top: 12px;">
+            ${quiz.answers.filter(a => !a.correct).map(a => `
+              <div style="border-top: 0.5px solid var(--border); padding-top: 10px;">
+                <p style="font-size: 13px; font-weight: 500; margin-bottom: 6px;">${escape(a.q.question)}</p>
+                <p style="font-size: 12px; color: var(--accent-light); margin-bottom: 4px;">✓ ${escape(a.q.options[a.q.correct])}</p>
+                ${a.selected !== null ? `<p style="font-size: 12px; color: #F09595; margin-bottom: 6px;">✗ ${escape(a.q.options[a.selected])}</p>` : `<p style="font-size: 12px; color: var(--text-muted); margin-bottom: 6px;">⏱ Temps écoulé</p>`}
+                <p class="muted" style="font-size: 12px; line-height: 1.5;">${escape(a.q.explanation)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+      ` : ''}
+
+      <button class="btn btn-primary" id="restart-quiz" style="margin-bottom: 8px;">
+        ${ICON.refresh} Recommencer
+      </button>
+      <button class="btn btn-ghost" id="back-home-btn">
+        Retour accueil
+      </button>
+    </div>
+  `;
+  app.innerHTML = html + renderNav();
+  bindNav();
+  document.getElementById("restart-quiz").onclick = () => {
+    const isExam = quiz.isExam;
+    backToHome();
+    if (isExam) startQuiz({ exam: true, title: "Examen blanc" });
+    else startQuiz({ limit: 10, title: "Quiz aléatoire" });
+  };
+  document.getElementById("back-home-btn").onclick = backToHome;
+}
+
+// --- STATS ---
+function renderStats() {
+  const stats = getOverallStats();
+  const themes = getThemes().filter(t => t.attempted > 0).sort((a, b) => b.attempted - a.attempted);
+  const last7 = state.history.slice(0, 7).reverse();
+
+  return `
+    <h1>Mes statistiques</h1>
+    <p class="muted" style="margin-bottom: 16px;">Ta progression</p>
+
+    <div class="grid-2" style="margin-bottom: 14px;">
+      <div class="card"><p class="stat-num">${stats.totalQ}</p><p class="stat-lbl">Questions résolues</p></div>
+      <div class="card"><p class="stat-num">${stats.avgPct}%</p><p class="stat-lbl">Taux de réussite</p></div>
+      <div class="card"><p class="stat-num">${stats.sessions}</p><p class="stat-lbl">Sessions totales</p></div>
+      <div class="card"><p class="stat-num">${state.user.streak} <span style="font-size:13px; color:var(--text-muted);">j</span></p><p class="stat-lbl">Série quotidienne</p></div>
+    </div>
+
+    ${last7.length > 1 ? `
+      <div class="card" style="margin-bottom: 14px;">
+        <p style="font-size: 12px; font-weight: 600; margin-bottom: 12px;">Évolution des derniers scores</p>
+        ${renderChart(last7)}
+      </div>
+    ` : `<div class="card" style="margin-bottom: 14px; text-align:center; padding: 24px;"><p class="muted">Fais quelques quiz pour voir ta courbe d'évolution</p></div>`}
+
+    ${themes.length > 0 ? `
+      <h3 style="margin: 16px 0 10px;">Maîtrise par thème</h3>
+      ${themes.map(t => `
+        <div style="margin-bottom: 12px;">
+          <div class="between" style="margin-bottom: 4px;">
+            <div class="row" style="gap: 8px;">
+              <span style="font-size: 13px; font-weight: 500;">${t.name}</span>
+              <span class="dim">${t.attempted} q</span>
+            </div>
+            <span style="font-size: 13px; color: ${t.mastery > 75 ? 'var(--accent-light)' : t.mastery > 50 ? 'var(--warn)' : '#F09595'}; font-weight: 500;">${t.mastery}%</span>
+          </div>
+          <div class="progress">
+            <div class="progress-fill" style="width: ${t.mastery}%; background: ${t.mastery > 75 ? 'var(--accent)' : t.mastery > 50 ? 'var(--warn)' : 'var(--error)'};"></div>
+          </div>
+        </div>
+      `).join("")}
+    ` : ''}
+  `;
+}
+
+function renderChart(data) {
+  const w = 320, h = 100, pad = 14;
+  const xs = data.length > 1 ? (w - 2 * pad) / (data.length - 1) : 0;
+  const points = data.map((d, i) => {
+    const x = pad + i * xs;
+    const y = h - pad - (d.pct / 100) * (h - 2 * pad);
+    return [x, y];
+  });
+  const path = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0]} ${p[1]}`).join(' ');
+  const fill = path + ` L ${points[points.length-1][0]} ${h-pad} L ${points[0][0]} ${h-pad} Z`;
+  return `
+    <svg viewBox="0 0 ${w} ${h}" style="width: 100%; height: auto;">
+      <defs>
+        <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1D9E75" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#1D9E75" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="${fill}" fill="url(#grad)"/>
+      <path d="${path}" fill="none" stroke="#1D9E75" stroke-width="2" stroke-linecap="round"/>
+      ${points.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === points.length-1 ? 4 : 3}" fill="${i === points.length-1 ? '#5DCAA5' : '#1D9E75'}" ${i === points.length-1 ? 'stroke="#0B1220" stroke-width="2"' : ''}/>`).join('')}
+      ${points.map((p, i) => `<text x="${p[0]}" y="${h-2}" text-anchor="middle" font-size="9" fill="#6B7790">${data[i].pct}%</text>`).join('')}
+    </svg>
+  `;
+}
+
+// --- PROFILE ---
+function renderProfile() {
+  const xpInLevel = state.user.xp % 200;
+  const xpProgress = (xpInLevel / 200) * 100;
+  const initials = state.user.name.charAt(0).toUpperCase();
+
+  const badges = [
+    { id: "first", name: "Première session", icon: "🚀", unlocked: state.history.length >= 1 },
+    { id: "streak3", name: "Série 3j", icon: "🔥", unlocked: state.user.streak >= 3 },
+    { id: "streak7", name: "Série 7j", icon: "⚡", unlocked: state.user.streak >= 7 },
+    { id: "perfect", name: "Sans-faute", icon: "🎯", unlocked: state.history.some(h => h.score === h.total) },
+    { id: "exam", name: "Examen passé", icon: "📝", unlocked: state.exams.length >= 1 },
+    { id: "passed", name: "Examen validé", icon: "🏆", unlocked: state.exams.some(e => e.score >= 35) },
+    { id: "level5", name: "Niveau 5", icon: "⭐", unlocked: state.user.level >= 5 },
+    { id: "all-themes", name: "Tous thèmes", icon: "🎓", unlocked: Object.keys(state.themeStats).length >= 12 }
+  ];
+
+  return `
+    <div style="text-align: center; margin-bottom: 24px;">
+      <div style="width:80px; height:80px; margin:0 auto 12px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:600; color:#04261D;">${initials}</div>
+      <h1 style="font-size: 20px;">${escape(state.user.name)}</h1>
+      <p class="muted">Niveau ${state.user.level} · ${state.user.xp} XP</p>
+      <div class="progress" style="max-width: 220px; margin: 12px auto 4px;">
+        <div class="progress-fill" style="width: ${xpProgress}%;"></div>
+      </div>
+      <p class="dim">${xpInLevel} / 200 XP avant niveau ${state.user.level + 1}</p>
+    </div>
+
+    <h3 style="margin-bottom: 10px;">Badges</h3>
+    <div class="badge-grid" style="margin-bottom: 20px;">
+      ${badges.map(b => `
+        <div class="badge-item ${b.unlocked ? '' : 'badge-locked'}">
+          <div class="badge-icon">${b.unlocked ? b.icon : '🔒'}</div>
+          <div class="badge-name">${b.unlocked ? b.name : '???'}</div>
+        </div>
+      `).join("")}
+    </div>
+
+    <h3 style="margin-bottom: 10px;">Paramètres</h3>
+    <div class="stack">
+      <div class="card" id="setting-name" style="cursor:pointer;">
+        <div class="row" style="gap: 12px;">
+          ${ICON.user}
+          <div style="flex: 1;"><p style="font-size: 13px;">Mon prénom</p></div>
+          <span style="font-size: 12px; color: var(--accent-light);">${escape(state.user.name)}</span>
+          ${ICON.chevR}
+        </div>
+      </div>
+      <div class="card" id="setting-date" style="cursor:pointer;">
+        <div class="row" style="gap: 12px;">
+          ${ICON.cal}
+          <div style="flex: 1;"><p style="font-size: 13px;">Date d'examen</p></div>
+          <span style="font-size: 12px; color: var(--accent-light);">${state.user.examDate || 'Non définie'}</span>
+          ${ICON.chevR}
+        </div>
+      </div>
+      <div class="card" id="setting-export" style="cursor:pointer;">
+        <div class="row" style="gap: 12px;">
+          ${ICON.dl}
+          <div style="flex: 1;"><p style="font-size: 13px;">Exporter mes données</p></div>
+          ${ICON.chevR}
+        </div>
+      </div>
+      <div class="card" id="setting-reset" style="cursor:pointer;">
+        <div class="row" style="gap: 12px; color: #F09595;">
+          ${ICON.refresh}
+          <div style="flex: 1;"><p style="font-size: 13px;">Réinitialiser ma progression</p></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="dim" style="text-align: center; margin-top: 24px;">Code Moto ETM v1.0 · ${window.QUESTIONS_DB.length} questions</p>
+  `;
+}
+
+// ============== EVENTS ==============
+function bindAll() {
+  // Home
+  const qs = document.getElementById("quick-start");
+  if (qs) qs.onclick = () => startQuiz({ limit: 10, title: "Quiz rapide" });
+  const rec = document.getElementById("rec-card");
+  if (rec) rec.onclick = () => { state.tab = "train"; render(); };
+  const errC = document.getElementById("errors-card");
+  if (errC) errC.onclick = () => startQuiz({ errorsOnly: true, limit: state.errors.length, title: "Mes erreurs" });
+
+  // Train
+  document.querySelectorAll(".theme-card").forEach(c => {
+    c.onclick = () => startQuiz({ theme: c.dataset.theme, limit: 10, title: c.dataset.theme });
+  });
+  const rq = document.getElementById("random-quiz");
+  if (rq) rq.onclick = () => startQuiz({ limit: 10, title: "Aléatoire 10" });
+  const rq20 = document.getElementById("random-quiz-20");
+  if (rq20) rq20.onclick = () => startQuiz({ limit: 20, title: "Aléatoire 20" });
+  const qe = document.getElementById("quiz-errors");
+  if (qe) qe.onclick = () => startQuiz({ errorsOnly: true, limit: state.errors.length, title: "Mes erreurs" });
+  const qb = document.getElementById("quiz-bookmarks");
+  if (qb) qb.onclick = () => startQuiz({ bookmarksOnly: true, limit: state.bookmarks.length, title: "Mes favoris" });
+
+  // Exam
+  const se = document.getElementById("start-exam");
+  if (se) se.onclick = () => {
+    if (confirm("L'examen blanc dure environ 20 minutes (40 questions x 30s). Prêt ?")) {
+      startQuiz({ exam: true, title: "Examen blanc" });
+    }
+  };
+
+  // Profile
+  const sn = document.getElementById("setting-name");
+  if (sn) sn.onclick = () => {
+    const n = prompt("Ton prénom :", state.user.name);
+    if (n && n.trim()) { state.user.name = n.trim(); saveState(); render(); }
+  };
+  const sd = document.getElementById("setting-date");
+  if (sd) sd.onclick = () => {
+    const d = prompt("Date d'examen (AAAA-MM-JJ) :", state.user.examDate || "");
+    if (d !== null) { state.user.examDate = d || null; saveState(); render(); }
+  };
+  const sx = document.getElementById("setting-export");
+  if (sx) sx.onclick = () => {
+    const data = JSON.stringify(state, null, 2);
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "code-moto-etm-data.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Données exportées");
+  };
+  const sr = document.getElementById("setting-reset");
+  if (sr) sr.onclick = () => {
+    if (confirm("Effacer toute ta progression ? Cette action est irréversible.")) {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+  };
+}
+
+// ============== RENDER ENGINE ==============
+const _render = render;
+render = function() {
+  _render();
+  setTimeout(bindAll, 0);
+};
+
+// ============== INIT ==============
+loadState();
+render();
+setTimeout(() => document.getElementById("splash").classList.add("hide"), 600);
+
+// Service worker pour mode hors ligne (optionnel — fonctionne sans)
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  // SW non requis en dev
+}
+</script>
+</body>
+</html>
